@@ -627,6 +627,53 @@ html[data-theme="glass"] .setMain{background:linear-gradient(180deg,#FFFDF8,#F9F
 }
 @media (prefers-reduced-motion:reduce){.setPanel,.setToast,.setSwitch,.setSwitch::after{transition:none}}
 
+/* ---- 本地登录页 ---- */
+body.login-open{overflow:hidden}
+.loginScreen{position:fixed;inset:0;z-index:150;display:flex;flex-direction:column;background:#fff}
+.loginScreen[hidden]{display:none}
+.loginBar{height:64px;flex:0 0 64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;
+  border-bottom:1px solid var(--line)}
+.loginWordmark{font-size:14px;font-weight:700;letter-spacing:-.02em}
+.loginBack{border:0;background:none;color:var(--dim);font:inherit;font-size:12px;cursor:pointer}
+.loginBack:hover{color:var(--fg)}
+.loginMain{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
+.loginHero,.loginForm{width:min(420px,100%);display:flex;flex-direction:column;align-items:center;text-align:center}
+.loginHero[hidden],.loginForm[hidden]{display:none}
+.loginOrbit{position:relative;width:260px;height:204px;margin-bottom:22px}
+.loginTile{position:absolute;width:54px;height:54px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+  background:#fff;border:1px solid var(--line);box-shadow:0 10px 24px rgba(58,42,49,.12)}
+.loginTile svg{width:22px;height:22px;fill:none;stroke:var(--main);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.loginTile.a{left:50%;top:0;transform:translateX(-50%)}
+.loginTile.b{left:4px;top:66px}
+.loginTile.c{right:4px;top:66px}
+.loginTile.d{left:50%;bottom:0;transform:translateX(-50%)}
+.loginAvatar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;background:var(--soft);border:1px solid var(--line);
+  box-shadow:0 12px 28px rgba(58,42,49,.14);font-size:24px;font-weight:700;color:var(--main)}
+.loginBrand{font-size:64px;line-height:1;font-weight:700;letter-spacing:-.055em;margin:0 0 24px}
+.loginCta{min-width:100px;height:38px;border:0;border-radius:999px;background:#17181B;color:#fff;
+  font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.loginCta:hover{background:#000}
+.loginSub{margin:14px 0 0;color:var(--dim);font-size:13px}
+.loginForm .loginAvatar{position:static;transform:none;margin-bottom:18px}
+.loginForm h1{font-size:28px;letter-spacing:-.03em;margin:0 0 14px}
+.loginForm input{width:100%;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;color:var(--fg);font:inherit;font-size:14px;outline:0}
+.loginForm input:focus{border-color:var(--main);box-shadow:0 0 0 3px rgba(22,166,163,.14)}
+.loginForm .loginCta{width:100%;margin-top:12px}
+.loginTextBack{margin-top:12px;border:0;background:none;color:var(--dim);font:inherit;font-size:12px;cursor:pointer}
+.loginTextBack:hover{color:var(--fg)}
+.srOnly{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
+  overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media(max-width:520px){
+  .loginBar{height:56px;flex-basis:56px;padding:0 18px}
+  .loginOrbit{width:220px;height:184px}
+  .loginTile{width:48px;height:48px;border-radius:16px}
+  .loginAvatar{width:68px;height:68px;font-size:21px}
+  .loginBrand{font-size:48px}
+  .loginMain{padding:18px}
+}
+
 </style>
 </head>
 <body>
@@ -791,6 +838,34 @@ html[data-theme="glass"] .setMain{background:linear-gradient(180deg,#FFFDF8,#F9F
       </div>
     </div>
   </section>
+</div>
+<div class="loginScreen" id="loginScreen" role="dialog" aria-modal="true" aria-labelledby="loginBrand" hidden>
+  <header class="loginBar">
+    <span class="loginWordmark">hotdog</span>
+    <button class="loginBack" id="loginBack" type="button">返回</button>
+  </header>
+  <main class="loginMain">
+    <section class="loginHero" id="loginHero">
+      <div class="loginOrbit" aria-hidden="true">
+        <span class="loginTile a"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-5"/></svg></span>
+        <span class="loginTile b"><svg viewBox="0 0 24 24"><path d="M4 17l5-6 4 3 7-9"/><path d="M16 5h4v4"/></svg></span>
+        <span class="loginTile c"><svg viewBox="0 0 24 24"><path d="M6 4h9l4 4v12H6z"/><path d="M15 4v5h4M9 13h7M9 17h5"/></svg></span>
+        <span class="loginTile d"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>
+        <span class="loginAvatar" id="loginAvatar">我</span>
+      </div>
+      <h1 class="loginBrand" id="loginBrand">hotdog</h1>
+      <button class="loginCta" id="loginCta" type="button">登录</button>
+      <p class="loginSub">本地账户 · 数据仅保存在此设备</p>
+    </section>
+    <form class="loginForm" id="loginForm" hidden>
+      <div class="loginAvatar" id="loginFormAvatar">我</div>
+      <h1>本地账户</h1>
+      <label class="srOnly" for="loginName">昵称</label>
+      <input id="loginName" type="text" maxlength="24" placeholder="输入昵称" autocomplete="nickname">
+      <button class="loginCta" type="submit">进入工作台</button>
+      <button class="loginTextBack" id="loginFormBack" type="button">上一步</button>
+    </form>
+  </main>
 </div>
 <script>
 /* ============================================================
@@ -1659,6 +1734,65 @@ function setSyncUser(){
   if(s) s.textContent=SET.signed?"本地账户 · 仅存此设备":"本地工作台";
   if(a) a.textContent=setInitial();
   if(da) da.textContent=setInitial();
+  var la=$("loginAvatar"), lfa=$("loginFormAvatar");
+  if(la) la.textContent=setInitial();
+  if(lfa) lfa.textContent=setInitial();
+}
+var LOGIN_MODE="hero";
+function loginRefresh(){
+  var cta=$("loginCta"), inp=$("loginName");
+  setSyncUser();
+  if(cta) cta.textContent=(SET.signed&&SET.name)?"进入工作台":"登录";
+  if(inp&&!inp.value) inp.value=SET.name||"";
+}
+function loginApplyMode(){
+  var hero=$("loginHero"), form=$("loginForm"), back=$("loginBack");
+  if(hero) hero.hidden=LOGIN_MODE!=="hero";
+  if(form) form.hidden=LOGIN_MODE!=="form";
+  if(back) back.textContent=LOGIN_MODE==="form"?"关闭":"返回";
+  loginRefresh();
+}
+function loginOpen(mode){
+  var s=$("loginScreen"); if(!s) return;
+  if(!$("setBackdrop").hidden) setClose();
+  if(!$("stockModal").hidden) stockCloseModal();
+  ctxClose(); searchClose();
+  LOGIN_MODE=mode==="form"?"form":"hero";
+  s.hidden=false;
+  document.body.classList.add("login-open");
+  loginApplyMode();
+  setTimeout(function(){
+    var target=LOGIN_MODE==="form"?$("loginName"):$("loginCta");
+    if(target) target.focus();
+  },0);
+}
+function loginClose(){
+  var s=$("loginScreen"); if(!s) return;
+  s.hidden=true;
+  document.body.classList.remove("login-open");
+}
+function loginSubmit(){
+  var inp=$("loginName"), nm=inp?inp.value.trim():"";
+  if(!nm){ setToast("请输入昵称"); if(inp) inp.focus(); return; }
+  SET.name=nm; SET.signed=true; setSave(); setSyncUser();
+  if(window.setSection) setSection("profile");
+  loginClose(); setToast("本地账户已保存");
+}
+function loginBind(){
+  var s=$("loginScreen"); if(!s) return;
+  var cta=$("loginCta"), back=$("loginBack"), form=$("loginForm"), formBack=$("loginFormBack");
+  if(cta) cta.onclick=function(){
+    if(SET.signed&&SET.name){ loginClose(); return }
+    LOGIN_MODE="form"; loginApplyMode();
+  };
+  if(back) back.onclick=function(){
+    if(LOGIN_MODE==="form"){ LOGIN_MODE="hero"; loginApplyMode() } else loginClose();
+  };
+  if(formBack) formBack.onclick=function(){ LOGIN_MODE="hero"; loginApplyMode() };
+  if(form) form.onsubmit=function(ev){ ev.preventDefault(); loginSubmit() };
+  document.addEventListener("keydown",function(ev){
+    if(ev.key==="Escape"&&!s.hidden){ ev.preventDefault(); loginClose() }
+  });
 }
 function setApply(){
   document.documentElement.style.setProperty("--bg", SET.wallpaper||SET_DEF.wallpaper);
@@ -1902,9 +2036,7 @@ function setAct(a){
     SET=setLoad(); setApply(); setSection("profile"); setToast("已恢复默认设置"); return;
   }
   if(a==="sign"){
-    var inp=$("setNameInput"), nm=inp?inp.value.trim():"";
-    if(!nm){ setToast("请输入昵称"); return; }
-    SET.name=nm; SET.signed=true; setSave(); setSyncUser(); setSection("profile"); setToast("本地账户已保存"); return;
+    setClose(); loginOpen("form"); return;
   }
   if(a==="copy"){ setCopyInvite(); return; }
   if(a==="ghload"){ ghLoad(true); return; }
@@ -1932,6 +2064,7 @@ function setEngineUrl(engine,q){
 }
 function setFeature(q){
   var s=String(q||"");
+  if(/登录|本地账户|login/i.test(s)) return "login";
   if(/设置|偏好|账户/.test(s)) return "settings";
   if(/信号|底部/.test(s)) return "board";
   if(/复盘|要闻|题材|预判/.test(s)) return "board";
@@ -1966,6 +2099,7 @@ document.addEventListener("keydown",function(ev){
 });
 setNavRender();
 setSyncUser();
+loginBind();
 
 /* ---------- 启动 ---------- */
 
@@ -2073,7 +2207,7 @@ function dockRender(){  var d=document.getElementById("dock"); if(!d){ return; }
   h+='</div><button class="dAdd" id="dockAdd" title="添加导航项"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>添加</span></button>';
   d.innerHTML=h;
   var av=document.getElementById("dockAvatar");
-  if(av) av.onclick=function(){ setOpen("profile"); };
+  if(av) av.onclick=function(){ if(SET.signed&&SET.name) setOpen("profile"); else loginOpen(); };
   setSyncUser();
   var bs=d.getElementsByClassName("dItem");
   for(i=0;i<bs.length;i++){ (function(b){
@@ -2514,6 +2648,7 @@ function searchFeatures(){
     {kind:"feature",tag:"功能",label:"打开信号",hint:"底部信号 / 信号",act:"signals",keys:"信号 底部 底部信号 14"},
     {kind:"feature",tag:"功能",label:"每日复盘",hint:"要闻 / 题材 / 预判",act:"review",keys:"复盘 要闻 题材 预判"},
     {kind:"feature",tag:"功能",label:"打开设置",hint:"设置 / 偏好 / 账户",act:"settings",keys:"设置 偏好 账户 settings"},
+    {kind:"feature",tag:"功能",label:"本地登录",hint:"登录 / 本地账户",act:"login",keys:"登录 本地账户 login"},
     {kind:"feature",tag:"功能",label:"刷新数据",hint:"立即重新抓取",act:"refresh",keys:"刷新 重新加载 数据 refresh"},
     {kind:"feature",tag:"功能",label:"切换主题",hint:"克制 / 玻璃 / 跟随系统",act:"theme",keys:"主题 切换主题 克制 玻璃 theme"},
     {kind:"feature",tag:"功能",label:"编辑内容",hint:"要闻与预判编辑",act:"edit",keys:"编辑 编辑内容 要闻编辑 预判编辑"},
@@ -2570,6 +2705,7 @@ function searchSetActive(i){
   for(var j=0;j<bs.length;j++) bs[j].classList.toggle("on",j===SEARCH_IDX);
 }
 function searchFeatureRun(act){
+  if(act==="login"){ loginOpen(); return; }
   if(act==="settings"&&window.setOpen){ setOpen("profile"); return; }
   if(act==="board"){ wsGo("board"); if(window.refresh) refresh(); return; }
   if(act==="signals"){ wsGo("board"); var sg=$("sigs"); if(sg) sg.scrollIntoView({behavior:"smooth",block:"center"}); return; }

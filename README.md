@@ -20,13 +20,21 @@
 
 直接双击 `index.html` 即可运行。
 
-如需通过本地服务器运行：
+本地开发推荐双击 `start-dev.bat`，或用 PowerShell 运行：
 
 ```powershell
-python -m http.server 4173
+.\start-dev.ps1
 ```
 
-然后访问：
+脚本会在 `4173` 端口启动静态服务器并打开浏览器。若服务已运行，会直接打开页面。
+
+自定义端口：
+
+```powershell
+.\start-dev.ps1 -Port 8080
+```
+
+访问地址：
 
 ```text
 http://127.0.0.1:4173/index.html

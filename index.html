@@ -627,89 +627,6 @@ html[data-theme="glass"] .setMain{background:linear-gradient(180deg,#FFFDF8,#F9F
 }
 @media (prefers-reduced-motion:reduce){.setPanel,.setToast,.setSwitch,.setSwitch::after{transition:none}}
 
-/* ---- 极简收束：保留能力，移除噪音 ---- */
-:root{
-  --fg:#20242A; --dim:#6B7280; --line:#E5E7EB;
-  --main:#2F6F6A; --brand:#D96A72; --soft:#F4F7F6;
-  --bd:rgba(32,36,42,.08); --sh:0 1px 2px rgba(16,24,40,.04);
-  --glass:rgba(255,255,255,.88); --glass2:rgba(244,247,246,.88); --glass3:rgba(238,242,241,.88);
-}
-.quiet-hide,.pgSub,.tile .ds,.seg .sHint,.banner p,.hint,.setRow .sub,.setNote,
-.setSideFoot,.setUserSub,.stockTip,.searchHint,.ctxMenu kbd,.grp,#ts,#dot,.resultCard .rFc,.tile .tk{
-  position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
-  overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important
-}
-.main{margin-left:72px;max-width:1080px;padding:78px 32px 56px;margin-right:auto}
-.page{max-width:920px;margin:0 auto}
-.pgTitle{font-size:18px;margin-bottom:18px}
-.resultCard,.card,.banner{box-shadow:none;border-radius:12px}
-.resultCard{padding:12px 14px;margin-bottom:18px}
-.rKpis{margin-top:10px;gap:8px}
-.rKpis>div{padding:8px 10px;background:var(--soft)}
-.rFc{margin-top:8px}
-.grid{display:block;margin-top:4px}
-.grid .tile{position:relative;display:flex;flex-direction:row;align-items:center;gap:10px;min-height:52px;padding:8px 10px;
-  border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;justify-content:flex-start}
-.grid .tile:hover{background:var(--soft)}
-.grid .tile .ic{width:26px;height:26px;min-width:26px;border-radius:7px;font-size:0!important;
-  background:var(--soft)!important;color:var(--fg)!important}
-.grid .tile .ic::after{content:"";display:block;width:6px;height:6px;border-radius:50%;background:var(--main)}
-.grid .tile .nm{font-size:13px;font-weight:600}
-.grid .tile .del{position:static;margin-left:auto;opacity:.45}
-.grid .tile.add{min-height:44px;color:var(--dim);font-size:13px}
-.grid .tile.widget .px{margin-left:auto;display:flex;gap:8px}
-.grid .tile[data-sec]{display:grid;grid-template-columns:26px minmax(96px,1fr) auto minmax(90px,140px) auto}
-.grid .tile[data-sec] .px{margin:0;display:flex;align-items:center;gap:6px}
-.grid .tile[data-sec] .spark{width:100%;height:20px}
-.grid .tile[data-sec] .fl{margin:0;gap:10px}
-.grid .tile[data-sec] .del{position:absolute;top:8px;right:8px;margin:0}
-.moreWrap .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:10px;margin-top:10px}
-.moreWrap .grid .tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
-  min-height:82px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
-.moreWrap .grid .tile .ic{font-size:13px!important}
-.moreWrap .grid .tile .ic::after{display:none}
-.moreWrap .grid .tile .del{position:absolute;top:8px;right:8px;margin:0}
-.seg .sIc,.setBigAvatar{background:var(--soft)!important;color:var(--fg)!important}
-.seg button{min-height:72px;padding:10px 12px}
-.seg button[aria-pressed="true"]{background:var(--soft)}
-.banner{padding:12px 16px;margin-bottom:18px}
-section{margin-bottom:24px}
-h3{font-size:11px;margin-bottom:8px}
-.bar{justify-content:flex-end;margin:20px 0 8px}
-.btn.primary{background:var(--fg);border-color:var(--fg);color:#fff}
-.btn.primary:hover{color:#fff;filter:brightness(1.08)}
-.toolMenu{position:relative}
-.toolMenu>summary{list-style:none}
-.toolMenu>summary::-webkit-details-marker{display:none}
-.toolMenuList{position:absolute;right:0;top:calc(100% + 6px);z-index:20;display:flex;flex-direction:column;gap:4px;
-  min-width:132px;padding:6px;background:var(--ov-bg);border:1px solid var(--ov-line);border-radius:10px;
-  box-shadow:0 12px 32px rgba(16,24,40,.12)}
-.toolMenu:not([open]) .toolMenuList{display:none}
-.toolMenuList .btn{width:100%;text-align:left}
-.moreWrap{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
-.moreWrap>summary{cursor:pointer;color:var(--dim);font-size:12px;list-style:none}
-.moreWrap>summary::-webkit-details-marker{display:none}
-.moreWrap[open]>summary{margin-bottom:12px}
-.top .search,.dock{background:#fff;border-color:var(--line)}
-.menuList button[aria-checked="true"]{color:#fff}
-.setPanel::before{display:none}
-.setSide,.setMain{background:#FBFBFA}
-.setCard{background:#fff;box-shadow:none}
-.setNav button[aria-current="true"]{box-shadow:none}
-.stockDialog{border-radius:14px}
-.bookPanel h4{background:var(--soft)}
-::selection{background:rgba(47,111,106,.18)}
-:focus-visible{outline:2px solid var(--main);outline-offset:2px}
-@media(max-width:760px){
-  .main{margin-left:56px;padding:72px 14px 40px;max-width:none}
-  .page{max-width:none}
-  .toolMenuList{right:auto;left:0}
-  .grid .tile[data-sec]{grid-template-columns:26px minmax(72px,1fr) auto;grid-template-rows:auto auto;align-items:center}
-  .grid .tile[data-sec] .spark{display:none}
-  .grid .tile[data-sec] .px{grid-column:3;grid-row:1}
-  .grid .tile[data-sec] .fl{grid-column:2 / span 2;grid-row:2;justify-content:flex-start;margin-top:2px;white-space:nowrap}
-}
-
 </style>
 </head>
 <body>
@@ -728,7 +645,6 @@ h3{font-size:11px;margin-bottom:8px}
   <p class="pgSub" id="pgSub">—</p>
   <div class="resultCard" id="resultCard"></div>
   <div id="grid"></div>
-  <details class="moreWrap" id="moreWrap"><summary>更多</summary><div id="moreGrid"></div></details>
 </div>
 <div class="page" data-page="board">
   <div class="single">
@@ -763,7 +679,7 @@ h3{font-size:11px;margin-bottom:8px}
 </section>
 
 <section>
-  <h3>复盘</h3>
+  <h3>每日复盘</h3>
   <div class="card sc">
     <div><b class="mono" id="scT">—</b><span>今日情绪</span></div>
     <div><b class="mono" id="scN">—</b><span>明日预期</span></div>
@@ -773,7 +689,7 @@ h3{font-size:11px;margin-bottom:8px}
 </section>
 
 <section>
-  <h3>信号</h3>
+  <h3>14个底部信号</h3>
   <div class="sigs" id="sigs"></div>
 </section>
 
@@ -784,7 +700,7 @@ h3{font-size:11px;margin-bottom:8px}
 </section>
 
 <section>
-  <h3>题材</h3>
+  <h3>热点题材</h3>
   <div class="card rows" id="top3"></div>
 </section>
 
@@ -803,23 +719,18 @@ h3{font-size:11px;margin-bottom:8px}
 </section>
 
 <div class="bar">
-  <button class="btn primary" id="btnRefresh">刷新</button>
-  <details class="toolMenu">
-    <summary class="btn">工具</summary>
-    <div class="toolMenuList">
-      <button class="btn" id="btnAuto" aria-pressed="false">自动</button>
-      <button class="btn" id="btnJudge" aria-pressed="false">判定</button>
-      <button class="btn" id="btnBell" aria-pressed="false">声音</button>
-      <button class="btn" id="btnNotify" aria-pressed="false">通知</button>
-      <button class="btn" id="btnEdit">编辑</button>
-      <button class="btn" id="btnFlags">开关</button>
-    </div>
-  </details>
+  <button class="btn" id="btnRefresh">刷新</button>
+  <button class="btn" id="btnAuto" aria-pressed="false">自动</button>
+  <button class="btn" id="btnJudge" aria-pressed="false">判定</button>
+  <button class="btn" id="btnBell" aria-pressed="false">声音</button>
+  <button class="btn" id="btnNotify" aria-pressed="false">通知</button>
+  <button class="btn" id="btnEdit">编辑</button>
+  <button class="btn" id="btnFlags">开关</button>
 </div>
 
 <div class="card ed" id="flags" style="display:none;padding:12px 16px"></div>
 
-<footer>仅作信息展示，不构成投资建议</footer>
+<footer>hotdog 工作台 v4.1 · 仅作信息展示，不构成投资建议</footer>
 </div>
 </div>
 </div>
@@ -2359,7 +2270,7 @@ function stockOpen(sec,view){
   var m=$("stockModal"); if(!m||!sec) return;
   STOCK_VIEW.sec=sec; STOCK_VIEW.name=stockName(sec); STOCK_VIEW.view="chart";
   $("stockModalTitle").textContent=STOCK_VIEW.name+" · 个股详情";
-  $("stockModalMeta").textContent=sec;
+  $("stockModalMeta").textContent=sec+" · 点击标签切换视图";
   m.hidden=false;
   stockSwitch(view);
   if(!SPARK[sec]||!SPARK[sec].pts||!SPARK[sec].pts.length) wsStockPull(sec,true);
@@ -2376,7 +2287,7 @@ function drawBigChart(){
       var px=pts[pts.length-1], pct=(px-pts[0])/pts[0]*100;
       info.innerHTML='<b class="'+(pct>=0?"up":"down")+'">'+px.toFixed(2)+'</b>'+
         '<span class="'+(pct>=0?"up":"down")+'">'+(pct>=0?"+":"")+pct.toFixed(2)+'%</span>'+
-        (q.at?'<span>'+stamp(q.at)+'</span>':'');
+        '<span>secid '+esc(sec||"")+'</span><span>'+(q.at?stamp(q.at):"待取数")+'</span>';
     } else info.textContent="—";
   }
   if(pts.length<2){
@@ -2532,18 +2443,17 @@ function wsSpecialCard(t){
 }
 
 function wsRender(){
-  var host=document.getElementById("grid"), more=document.getElementById("moreGrid"); if(!host) return;
-  var a=wsTiles(),gs=[],i,j,g,html="",mhtml="",mainAdded=false;
+  var host=document.getElementById("grid"); if(!host) return;
+  var a=wsTiles(),gs=[],i,j,g,el,html="";
   for(i=0;i<a.length;i++){g=a[i].g||"常用"; if(gs.indexOf(g)<0) gs.push(g)}
   for(j=0;j<gs.length;j++){
-    var secondary=(gs[j]==="截图卡片"||gs[j]==="常用应用");
-    var piece='<div class="grp">'+gs[j]+'</div><div class="grid">';
+    html+='<div class="grp">'+gs[j]+'</div><div class="grid">';
     for(i=0;i<a.length;i++){ if((a[i].g||"常用")!==gs[j]) continue;
-      var _t=a[i]; if(_t.sec){ piece+=wsStockCard(_t); continue; }
-      var _sp=wsSpecialCard(_t); if(_sp){ piece+=_sp; continue; }
+      var _t=a[i]; if(_t.sec){ html+=wsStockCard(_t); continue; }
+      var _sp=wsSpecialCard(_t); if(_sp){ html+=_sp; continue; }
       if(_t.widget==="status"){
         var ws=S[curS]||S.S1, wsSc=score(build());
-        piece+='<div class="tile widget" data-id="'+_t.id+'" role="button" tabindex="0">'+
+        html+='<div class="tile widget" data-id="'+_t.id+'" role="button" tabindex="0">'+
           '<div class="ic" style="background:'+ws.main+'">◉</div>'+
           '<div class="nm">'+esc(_t.n)+'</div>'+
           '<div class="px"><b style="color:'+ws.main+'">'+ws.title+'</b><span>'+(wsSc.today===null?"--":wsSc.today)+' 分</span></div>'+
@@ -2551,21 +2461,16 @@ function wsRender(){
           (_t.del!==false?'<span class="del" title="移除">×</span>':'')+'</div>';
         continue;
       }
-      piece+='<div class="tile'+(a[i].sm?" sm":"")+'" data-id="'+a[i].id+'" role="button" tabindex="0">'+
+      html+='<div class="tile'+(a[i].sm?" sm":"")+'" data-id="'+a[i].id+'" role="button" tabindex="0">'+
         '<div class="ic" style="background:'+(a[i].c||"#6b7280")+'">'+(a[i].ic||"·")+'</div>'+
         '<div class="nm">'+a[i].n+'</div>'+(a[i].d?'<div class="ds">'+a[i].d+'</div>':'')+
         (a[i].del!==false?'<span class="del" title="移除">×</span>':'')+'</div>';
     }
-    if(!secondary&&!mainAdded){ piece+='<div class="tile add" data-add="1" role="button" tabindex="0" title="添加卡片">+</div>'; mainAdded=true }
-    piece+='</div>';
-    if(secondary) mhtml+=piece; else html+=piece;
+    html+='<div class="tile add" data-add="1" role="button" tabindex="0" title="添加卡片">+</div></div>';
   }
-  host.innerHTML=html+(more?"":mhtml);
-  if(more) more.innerHTML=mhtml;
-  var all=[], ts=host.getElementsByClassName("tile"), n;
-  for(n=0;n<ts.length;n++) all.push(ts[n]);
-  if(more){ ts=more.getElementsByClassName("tile"); for(n=0;n<ts.length;n++) all.push(ts[n]); }
-  for(n=0;n<all.length;n++){ all[n].onclick=wsTileClick; all[n].ondblclick=wsTileDbl }
+  host.innerHTML=html;
+  var ts=host.getElementsByClassName("tile");
+  for(i=0;i<ts.length;i++){ ts[i].onclick=wsTileClick; ts[i].ondblclick=wsTileDbl }
 }
 function wsTileDbl(ev){
   var id=ev.currentTarget.getAttribute("data-id");

@@ -780,26 +780,8 @@ body.acct-open{overflow:hidden}
   <div class="single">
 
 
-<h2 class="pgTitle">盘面</h2>
+<h2 class="pgTitle">大盘</h2>
   <p class="pgSub" id="pgSub2">—</p>
-
-<div class="seg" id="seg" role="group" aria-label="状态">
-  <button data-s="S1" aria-pressed="true">
-    <span class="sIc">S1</span><span class="sName">向南</span><span class="sHint">不抄底 · 不加码 · 空仓或轻仓</span>
-  </button>
-  <button data-s="S2" aria-pressed="false">
-    <span class="sIc">S2</span><span class="sName">待转</span><span class="sHint">仓位≤三成 · 只做日内滚动</span>
-  </button>
-  <button data-s="S3" aria-pressed="false">
-    <span class="sIc">S3</span><span class="sName">向北</span><span class="sHint">顺势加码 · 只做主线</span>
-  </button>
-</div>
-
-<div class="banner" id="banner">
-  <h2 id="bTitle">向南</h2>
-  <p class="mono" id="bSub">—</p>
-  <p class="hint" id="bHint"></p>
-</div>
 
 <section>
   <div class="chart card">
@@ -809,18 +791,17 @@ body.acct-open{overflow:hidden}
 </section>
 
 <section>
+  <h3>指数</h3>
+  <div class="card rows" id="idx"></div>
+</section>
+
+<section>
   <h3>每日复盘</h3>
   <div class="card sc">
     <div><b class="mono" id="scT">—</b><span>今日情绪</span></div>
     <div><b class="mono" id="scN">—</b><span>明日预期</span></div>
     <div><span id="scC">—</span><br><span id="scP" style="font-size:11px;color:var(--dim)"></span></div>
   </div>
-  <div class="card rows" id="idx" style="margin-top:8px"></div>
-</section>
-
-<section>
-  <h3>14个底部信号</h3>
-  <div class="sigs" id="sigs"></div>
 </section>
 
 <section>
@@ -863,6 +844,32 @@ body.acct-open{overflow:hidden}
 <footer>hotdog 工作台 v4.1 · 仅作信息展示，不构成投资建议</footer>
 </div>
 </div>
+</div>
+<div class="page" data-page="signal" hidden>
+  <div class="single">
+    <h2 class="pgTitle">信号</h2>
+    <p class="pgSub">S1 / S2 / S3 与底部信号</p>
+    <div class="seg" id="seg" role="group" aria-label="S 状态">
+      <button data-s="S1" aria-pressed="true">
+        <span class="sIc">S1</span><span class="sName">向南</span><span class="sHint">不抄底 · 不加码 · 空仓或轻仓</span>
+      </button>
+      <button data-s="S2" aria-pressed="false">
+        <span class="sIc">S2</span><span class="sName">待转</span><span class="sHint">仓位≤三成 · 只做日内滚动</span>
+      </button>
+      <button data-s="S3" aria-pressed="false">
+        <span class="sIc">S3</span><span class="sName">向北</span><span class="sHint">顺势加码 · 只做主线</span>
+      </button>
+    </div>
+    <div class="banner" id="banner">
+      <h2 id="bTitle">向南</h2>
+      <p class="mono" id="bSub">—</p>
+      <p class="hint" id="bHint"></p>
+    </div>
+    <section>
+      <h3>14个底部信号</h3>
+      <div class="sigs" id="sigs"></div>
+    </section>
+  </div>
 </div>
 <div class="setBackdrop" id="setBackdrop" hidden>
   <section class="setPanel" role="dialog" aria-modal="true" aria-labelledby="setTitle">
@@ -2371,7 +2378,7 @@ function setFeature(q){
   if(/登录|本地账户|login/i.test(s)) return "login";
   if(/账户中心|数据中心|恢复数据|account/i.test(s)) return "account";
   if(/设置|偏好|账户/.test(s)) return "settings";
-  if(/信号|底部/.test(s)) return "board";
+  if(/信号|底部|S1|S2|S3/i.test(s)) return "signal";
   if(/复盘|要闻|题材|预判/.test(s)) return "board";
   var hit=null;
   THEMES.forEach(function(t){ if(THEME_LABEL[t]&&s.indexOf(THEME_LABEL[t])>=0) hit="settings"; });
@@ -2424,7 +2431,7 @@ function wsDateParts(){
 var WS_TILES=[
  {id:"t1",g:"常用",n:"hotdog 盘面",d:"S状态 · 情绪分 · 信号",ic:"◧",c:"#16a6a3",go:"board"},
  {id:"t2",g:"常用",n:"分时走势",d:"1/5/15分 · 日线",ic:"📈",c:"#5B7FB8",go:"board"},
- {id:"t3",g:"常用",n:"底部信号",d:"14 个信号自动亮灯",ic:"🚦",c:"#B8873A",go:"board"},
+ {id:"t3",g:"常用",n:"底部信号",d:"14 个信号自动亮灯",ic:"🚦",c:"#B8873A",go:"signal"},
  {id:"t4",g:"常用",n:"每日复盘",d:"要闻 · 题材 · 预判",ic:"📋",c:"#C74468",go:"board"},
  {id:"t5",g:"工具",n:"功能开关",d:"四个开关 · 可降级",ic:"⚙",c:"#6B7280",act:"flags"},
  {id:"t6",g:"工具",n:"主题：克制",d:"克制 / 玻璃 / 跟随系统",ic:"◐",c:"#7C6BB8",act:"theme"},
@@ -2470,7 +2477,7 @@ var DOCK_ICON={
 var DOCK_DEF=[
   {id:"dkHome", n:"主页", go:"home"},
   {id:"dkBoard",n:"盘面", go:"board"},
-  {id:"dkSig",  n:"信号", go:"board", sub:"sig"},
+  {id:"dkSig",  n:"信号", go:"signal"},
   {id:"dkTool", n:"工具", act:"flags"}
 ];
 function dockItems(){
@@ -2528,13 +2535,6 @@ function dockRender(){  var d=document.getElementById("dock"); if(!d){ return; }
       if(it.act==="theme"&&document.getElementById("btnTheme")){ document.getElementById("btnTheme").click(); return }
       if(it.act==="edit"&&window.openEditor){ openEditor(); return }
       if(it.act==="reload"&&window.refresh){ refresh(); return }
-      if(it.sub==="sig"){
-        wsGo("board");
-        var seg=document.getElementById("seg");
-        if(seg){ var sb=seg.getElementsByTagName("button");
-          for(var j=0;j<sb.length;j++){ if((sb[j].getAttribute("data-k")||"")==="signal"&&window.pickSig) pickSig("signal"); } }
-        return;
-      }
       wsGo(it.go==="current"?"board":(it.go||"home"));
       if(it.go==="current") wsGo("board");
     };
@@ -2562,7 +2562,7 @@ function dockMark(){
   for(i=0;i<bs.length;i++){
     var it=(dockItems()||[])[parseInt(bs[i].getAttribute("data-i"),10)];
     if(!it){ bs[i].setAttribute("aria-pressed","false"); continue }
-    var on=(it.go===page) || (page==="board"&&it.sub==="sig"&&i===dockCurIdx());
+    var on=(it.go===page);
     bs[i].setAttribute("aria-pressed", on?"true":"false");
   }
 }
@@ -2951,7 +2951,7 @@ function searchClose(){
 function searchFeatures(){
   return [
     {kind:"feature",tag:"功能",label:"打开盘面",hint:"盘面 / 看盘 / board",act:"board",keys:"盘面 看盘 大盘 board 行情"},
-    {kind:"feature",tag:"功能",label:"打开信号",hint:"底部信号 / 信号",act:"signals",keys:"信号 底部 底部信号 14"},
+    {kind:"feature",tag:"功能",label:"打开信号",hint:"S1 / S2 / S3",act:"signal",keys:"信号 底部 底部信号 14 S1 S2 S3"},
     {kind:"feature",tag:"功能",label:"每日复盘",hint:"要闻 / 题材 / 预判",act:"review",keys:"复盘 要闻 题材 预判"},
     {kind:"feature",tag:"功能",label:"打开设置",hint:"设置 / 偏好 / 账户",act:"settings",keys:"设置 偏好 账户 settings"},
     {kind:"feature",tag:"功能",label:"本地登录",hint:"登录 / 本地账户",act:"login",keys:"登录 本地账户 login"},
@@ -3016,7 +3016,7 @@ function searchFeatureRun(act){
   if(act==="login"){ loginOpen(); return; }
   if(act==="settings"&&window.setOpen){ setOpen("profile"); return; }
   if(act==="board"){ wsGo("board"); if(window.refresh) refresh(); return; }
-  if(act==="signals"){ wsGo("board"); var sg=$("sigs"); if(sg) sg.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+  if(act==="signal"||act==="signals"){ wsGo("signal"); return; }
   if(act==="review"){ wsGo("board"); var rv=$("news"); if(rv) rv.scrollIntoView({behavior:"smooth",block:"center"}); return; }
   if(act==="home"){ wsGo("home"); return; }
   if(act==="refresh"&&window.refresh){ refresh(); return; }

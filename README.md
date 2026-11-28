@@ -1,6 +1,8 @@
-# hotdog 股票看盘工作台
+# hotdog-
 
-单文件股票看盘工作台。所有 HTML、CSS 和 JavaScript 都在 `index.html` 中，无需构建工具，打开即可使用。
+单文件 A 股决策页。实时行情自动判定 S1/S2/S3 三档状态，附情绪分、底部信号与每日复盘，双击即开，零依赖。
+
+所有 HTML、CSS 和 JavaScript 都在 `index.html` 中，无需构建工具，打开即可使用。
 
 ## 功能概览
 

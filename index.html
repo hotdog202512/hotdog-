@@ -478,14 +478,24 @@ body.editHome .tile .del{opacity:1}
 /* ============ 设置面板 ============ */
 #dock .dAva{cursor:pointer;font-family:inherit;font-weight:600}
 #dock .dAva:hover{border-color:var(--main)}
+:root{
+  --set-bg:#F7F3EC; --set-side:#F0EAE0; --set-card:#FFFDF8;
+  --set-fg:#373734; --set-dim:#7C766D; --set-line:#E8E0D4;
+  --set-accent:#2F8F83; --set-accent-soft:#E3F1ED;
+  --set-hot:#D96A72; --set-hot-soft:#FBE9E8;
+}
 .setBackdrop{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:24px;
-  background:rgba(28,28,26,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  background:rgba(72,66,58,.30);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .setBackdrop[hidden]{display:none}
-.setPanel{width:min(880px,100%);height:min(720px,90vh);display:flex;overflow:hidden;
-  background:rgba(255,255,255,.94);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-  border:1px solid var(--bd);border-radius:18px;box-shadow:0 24px 70px rgba(28,28,26,.22),var(--hi)}
+.setPanel{--fg:var(--set-fg);--dim:var(--set-dim);--line:var(--set-line);--ctl:#FFFFFF;--ctlbd:var(--set-line);
+  --glass:var(--set-card);--glass2:var(--set-accent-soft);--glass3:var(--set-side);--brand:var(--set-hot);--main:var(--set-accent);
+  position:relative;width:min(880px,100%);height:min(720px,90vh);display:flex;overflow:hidden;
+  background:var(--set-bg);border:1px solid var(--set-line);border-radius:18px;
+  box-shadow:0 24px 70px rgba(72,66,58,.24),0 2px 8px rgba(72,66,58,.08)}
+.setPanel::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;z-index:3;
+  background:linear-gradient(90deg,var(--set-accent),var(--set-hot),#E8B45F)}
 .setSide{width:210px;flex:0 0 210px;display:flex;flex-direction:column;gap:2px;padding:16px 12px;
-  background:rgba(255,255,255,.76);border-right:1px solid var(--bd);overflow:auto}
+  background:linear-gradient(180deg,#F4EFE7,#EAE3D8);border-right:1px solid var(--set-line);overflow:auto}
 .setUser{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:0;border-radius:11px;
   background:transparent;color:var(--fg);cursor:pointer;text-align:left;font:inherit}
 .setUser:hover{background:var(--glass3)}
@@ -568,9 +578,26 @@ body.editHome .tile .del{opacity:1}
 .setToast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);z-index:90;padding:9px 14px;
   border-radius:999px;background:var(--fg);color:var(--bg);font-size:12px;opacity:0;pointer-events:none;transition:.18s}
 .setToast.on{opacity:1;transform:translate(-50%,0)}
-html[data-theme="glass"] .setPanel{background:rgba(36,30,34,.94)}
-html[data-theme="glass"] .setSide{background:rgba(48,40,45,.78)}
-html[data-theme="glass"] .setCard{background:rgba(58,48,54,.74)}
+html[data-theme="glass"] .setBackdrop{background:rgba(72,66,58,.34)}
+html[data-theme="glass"] .setPanel{background:var(--set-bg);color:var(--set-fg)}
+html[data-theme="glass"] .setSide{background:linear-gradient(180deg,#F4EFE7,#EAE3D8)}
+html[data-theme="glass"] .setCard{background:var(--set-card)}
+html[data-theme="glass"] .setMain{background:linear-gradient(180deg,#FFFDF8,#F9F5EE)}
+.setMain{background:linear-gradient(180deg,#FFFDF8,#F9F5EE)}
+.setNav button[aria-current="true"]{background:var(--set-accent-soft);color:var(--set-accent);font-weight:700;
+  box-shadow:inset 3px 0 0 var(--set-accent)}
+.setNav button:hover{background:var(--set-accent-soft)}
+.setAvatar{background:linear-gradient(135deg,var(--set-accent),#5AA99E);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.setBigAvatar{background:var(--set-accent-soft);border-color:var(--set-line);color:var(--set-accent)}
+.setLead{color:var(--set-fg)}
+.setPrimary{background:linear-gradient(135deg,#E87C74,var(--set-hot));box-shadow:0 6px 16px rgba(217,106,114,.26)}
+.setPrimary:hover{filter:brightness(1.04)}
+.setInput:focus,.setSelect:focus,.setArea:focus{border-color:var(--set-accent);
+  box-shadow:0 0 0 3px rgba(47,143,131,.16)}
+.setSwitch[aria-pressed="true"]{background:var(--set-accent);border-color:var(--set-accent)}
+.setChip[aria-pressed="true"]{border-color:var(--set-accent);background:var(--set-accent-soft);color:var(--set-accent)}
+.setMiniBtn:hover,.setMoreBtn:hover{color:var(--set-accent);border-color:var(--set-accent)}
+.setToast{background:#3B3A36;color:#FFFFFF}
 .setNav button:focus-visible,.setUser:focus-visible,.setSwitch:focus-visible,.setChip:focus-visible,
 .setPrimary:focus-visible,.setMoreBtn:focus-visible,.setMoreMenu button:focus-visible,
 .setMiniBtn:focus-visible,.setInput:focus-visible,.setSelect:focus-visible,.setArea:focus-visible{

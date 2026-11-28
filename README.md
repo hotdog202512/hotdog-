@@ -1,0 +1,79 @@
+# hotdog 股票看盘工作台
+
+单文件股票看盘工作台。所有 HTML、CSS 和 JavaScript 都在 `index.html` 中，无需构建工具，打开即可使用。
+
+## 功能概览
+
+- 打开页面自动抓取行情、自动判定状态并生成结果卡
+- 盘面：分时图、每日复盘、底部信号、指标表、要闻、题材与预判
+- 情绪分由 `R`、`TRIN`、涨停家数自动计算，不再使用固定分数
+- 要闻与明日预判支持本地编辑、保存和恢复默认
+- 设置面板：个人信息、壁纸、主题、搜索引擎、消息通知、数据源等
+- GitHub 公开 JSON 股票库：只读加载，无需 Token
+- 主页宫格：常用入口、截图风格卡片、常用应用快捷方式
+- 鼠标右键菜单：添加图标、添加小组件、随机壁纸、下载壁纸、编辑主页、搜索图标
+- 状态持久化使用 `localStorage`
+
+## 快速开始
+
+直接双击 `index.html` 即可运行。
+
+如需通过本地服务器运行：
+
+```powershell
+python -m http.server 4173
+```
+
+然后访问：
+
+```text
+http://127.0.0.1:4173/index.html
+```
+
+## 数据源
+
+行情数据来自东方财富公开 JSONP 接口。GitHub 股票库默认使用：
+
+```text
+https://raw.githubusercontent.com/LSvKing/centipede/master/stock.json
+```
+
+数据源仅支持 `raw.githubusercontent.com` 域名下的 `.json` 文件，不需要 Token。
+
+## 本地存储
+
+主要 `localStorage` 键：
+
+- `hotdog_settings_v1`：设置项
+- `hotdog_editable_v1`：要闻与预判编辑内容
+- `hotdog_gh_stocks_v1`：GitHub 股票库缓存
+- `hotdog_result_v1`：自动生成结果缓存
+- `hotdog_ws_tiles_v1`：主页卡片与工作区状态
+
+## 开发指南
+
+- 页面结构、样式和脚本集中在 `index.html`
+- 样式区从 `<style>` 开始，交互脚本在页面底部 `<script>` 中
+- 常用入口函数：
+  - `refresh()`：拉取行情数据
+  - `autoBoot()`：启动自动抓取与结果生成
+  - `generateResult()`：生成结果卡
+  - `score(d)`：计算情绪分
+  - `wsRender()`：渲染主页宫格
+  - `setOpen()` / `setApply()`：设置面板入口与状态应用
+  - `ghLoad()`：加载 GitHub 公开 JSON 股票库
+- 修改后可直接刷新页面验证，无需编译
+
+## 参与开发
+
+1. Fork 本仓库
+2. 创建分支：`git checkout -b feature/your-change`
+3. 修改 `index.html`
+4. 提交：`git commit -m "Add your change"`
+5. 推送分支并发起 Pull Request
+
+请保持单文件结构，避免引入不必要的构建依赖。
+
+## 免责声明
+
+本项目仅用于信息展示与技术学习，不构成任何投资建议。

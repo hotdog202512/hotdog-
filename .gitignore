@@ -1,5 +1,6 @@
 .playwright-cli/
 .agent-browser/
+.impeccable/
 *.tmp
 *.log
 .DS_Store

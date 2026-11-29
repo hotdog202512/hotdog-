@@ -1,0 +1,26 @@
+{
+  "name": "hotdog-zhixu-app",
+  "version": "4.1.0",
+  "private": true,
+  "description": "稳盈 · 知序工作台 — iOS / Android Web App",
+  "scripts": {
+    "icons": "node scripts/build-icons.js",
+    "sync": "node scripts/sync-web.js",
+    "native:icons": "node scripts/setup-native-icons.js",
+    "prepare:web": "npm run icons && npm run sync && npm run native:icons",
+    "add:android": "npx cap add android",
+    "add:ios": "npx cap add ios",
+    "cap:sync": "npx cap sync",
+    "open:android": "npx cap open android",
+    "open:ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3",
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/ios": "^8.6.3",
+    "sharp": "^0.34.5"
+  }
+}

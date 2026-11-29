@@ -5,3 +5,20 @@
 *.log
 .DS_Store
 Thumbs.db
+
+# Dependencies and local toolchains
+node_modules/
+.tools/
+.npm/
+
+# Temporary verification artifacts
+.tmp-*.png
+.tmp-*.js
+
+# Native build outputs (source projects are tracked)
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+ios/DerivedData/
+ios/Pods/

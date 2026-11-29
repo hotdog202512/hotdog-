@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知序 · 女股民看盘与交易辅助 App 产品设计</title>
+<style>
+:root{
+  --bg:#F8F7F4; --surface:#F0EDE8; --card:#FFFFFF;
+  --ink:#2D2A26; --sub:#8A8580; --line:#EAE6E0;
+  --accent:#6B8E7B; --accent-soft:#E8F0EA;
+  --brown:#C4A882; --profit:#8BAF7C; --loss:#D4A9A0;
+  --shadow:0 1px 3px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+a{color:var(--accent)}
+
+/* Hero */
+.hero{padding:72px 0 54px;border-bottom:1px solid var(--line)}
+.kicker{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--accent-soft);
+  color:var(--accent);font-size:12px;font-weight:600;letter-spacing:.04em}
+.hero h1{font-size:44px;line-height:1.2;margin:18px 0 6px;letter-spacing:-.02em}
+.hero .en{font-size:14px;color:var(--sub);letter-spacing:.18em;text-transform:uppercase}
+.hero .lead{font-size:17px;color:var(--sub);max-width:620px;margin:20px 0 0}
+.insights{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.insight{padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.insight .n{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.06em}
+.insight p{margin:6px 0 0;font-size:13px;color:var(--sub);line-height:1.6}
+
+/* Section */
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+.sec-kicker{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.1em}
+h2{font-size:28px;margin:8px 0 8px;letter-spacing:-.01em}
+.sec-desc{color:var(--sub);font-size:14px;margin:0 0 26px;max-width:700px}
+
+/* Principles */
+.principles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.principle{padding:22px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.principle .idx{font-size:12px;color:var(--accent);font-weight:700}
+.principle h3{margin:8px 0 8px;font-size:18px}
+.principle p{margin:0;font-size:13px;color:var(--sub)}
+
+/* Module */
+.module{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:start;padding:26px 0;border-bottom:1px dashed var(--line)}
+.module:last-child{border-bottom:0}
+.module .tag{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:700}
+.module h3{font-size:22px;margin:10px 0 4px}
+.module .why{font-size:12px;color:var(--accent);margin:0 0 14px}
+.module ul{margin:0;padding-left:18px;font-size:13px;color:var(--sub)}
+.module li{margin:7px 0;padding-left:2px}
+.module li b{color:var(--ink);font-weight:600}
+
+/* Mockup */
+.mock{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.mock-title{font-size:13px;font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.mock-title span{font-size:11px;color:var(--sub);font-weight:400}
+.mrow{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:12px}
+.mrow:first-of-type{border-top:0}
+.mrow .lbl{color:var(--sub)}
+.mrow .val{font-variant-numeric:tabular-nums}
+.chk{width:16px;height:16px;border-radius:5px;background:var(--accent-soft);border:1px solid var(--accent);
+  display:inline-flex;align-items:center;justify-content:center;color:var(--accent);font-size:11px;margin-right:8px;flex:none}
+.plan-line{display:flex;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:12px}
+.plan-line:first-of-type{border-top:0}
+.price-set{display:flex;gap:8px;margin-left:auto}
+.price-set span{padding:2px 7px;border-radius:6px;background:#F5F1EA;color:var(--sub);font-size:11px}
+.sig{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}
+.sig:first-of-type{border-top:0}
+.sig .k{font-size:12px;color:var(--sub)}
+.sig .v{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.score{display:flex;align-items:center;gap:18px}
+.ring{width:86px;height:86px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  background:conic-gradient(var(--calm) 0 82%, #EEE8DE 82% 100%);position:relative}
+.ring:after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--card)}
+.ring b{position:relative;z-index:1;font-size:24px;color:var(--calm)}
+.score .txt{font-size:12px;color:var(--sub)}
+
+/* Flow */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.step .t{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.06em}
+.step h4{margin:8px 0 10px;font-size:17px}
+.step ol{margin:0;padding-left:18px;font-size:12px;color:var(--sub)}
+.step li{margin:6px 0}
+
+/* Style grid */
+.styles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.style{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.style h4{margin:0 0 8px;font-size:15px}
+.style p{margin:0;font-size:13px;color:var(--sub)}
+.copy-box{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--accent-soft);font-size:12px;color:var(--ink)}
+.copy-box.bad{background:#F7EFEA;color:#9A7B6B}
+
+/* Table */
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{padding:13px 16px;text-align:left;font-size:13px;border-bottom:1px solid var(--line)}
+th{background:#F5F1EA;color:var(--accent);font-weight:700;font-size:12px}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--sub)}
+
+footer{padding:40px 0 60px;text-align:center;color:var(--sub);font-size:12px}
+/* UI Style Guide */
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sw{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.sw .chip{height:34px;border-radius:6px;margin-bottom:7px}
+.sw b{display:block;font-size:11px}
+.sw span{font-size:10px;color:var(--sub)}
+.type-row{display:flex;align-items:baseline;gap:14px;padding:10px 0;border-top:1px solid var(--line)}
+.type-row:first-of-type{border-top:0}
+.type-row .lbl{width:110px;flex:none;font-size:11px;color:var(--sub)}
+.type-row .sample{color:var(--ink)}
+.t20{font-size:20px}.t26{font-size:26px;font-weight:500}
+.icon-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ic-demo{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--accent);color:var(--accent)}
+.ic-demo svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.buddy{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--accent-soft);font-size:12px;color:var(--accent)}
+.screen{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.screen .bar-top{padding:10px 14px;background:var(--surface);font-size:11px;color:var(--sub);display:flex;justify-content:space-between}
+.screen .bar-body{padding:16px}
+.total{text-align:center;font-size:30px;font-weight:500;color:var(--ink);line-height:1.2}
+.total-lbl{text-align:center;font-size:11px;color:var(--sub)}
+.ring2{width:92px;height:92px;border-radius:50%;margin:12px auto;
+  background:conic-gradient(var(--accent) 0 75%, var(--surface) 75% 100%);position:relative;display:flex;align-items:center;justify-content:center}
+.ring2:after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--card)}
+.ring2 b{position:relative;z-index:1;font-size:20px;color:var(--accent)}
+.plan-state{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);font-size:12px}
+.plan-state:first-of-type{border-top:0}
+.pill{padding:3px 9px;border-radius:999px;font-size:10px;background:var(--surface);color:var(--sub)}
+.pill.on{background:var(--accent-soft);color:var(--accent)}
+.pill.done{background:#E4EFE4;color:var(--profit)}
+.plist{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.9;color:var(--ink);
+  background:var(--surface);border-radius:8px;padding:12px;white-space:pre-wrap}
+.micro{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.micro .m{padding:12px;border:1px solid var(--line);border-radius:8px;font-size:11px;color:var(--sub)}
+.micro .m b{display:block;color:var(--ink);font-size:12px;margin-bottom:4px}
+.ghost{display:inline-block;padding:6px 14px;border:1px solid var(--accent);border-radius:8px;color:var(--accent);font-size:11px}
+/* Discipline Score */
+.score-hero{display:flex;align-items:center;gap:22px;padding:6px 0 16px}
+.big-ring{width:112px;height:112px;border-radius:50%;flex:none;
+  background:conic-gradient(var(--accent) 0 90%, var(--surface) 90% 100%);
+  position:relative;display:flex;align-items:center;justify-content:center}
+.big-ring:after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--card)}
+.big-ring b{position:relative;z-index:1;font-size:30px;font-weight:500;color:var(--accent);line-height:1}
+.big-ring small{position:relative;z-index:1;font-size:10px;color:var(--sub);margin-left:2px}
+.dim-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.dim-row:first-of-type{border-top:0}
+.dim-row .dn{width:96px;flex:none;font-size:12px;font-weight:600}
+.dim-row .dbar{flex:1;height:8px;border-radius:999px;background:var(--surface);overflow:hidden}
+.dim-row .dbar i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.dim-row .dv{width:44px;text-align:right;font-size:11px;color:var(--sub);font-variant-numeric:tabular-nums}
+.wt{font-size:10px;color:var(--brown)}
+.rule-tbl td:first-child{width:32%}
+.rule-tbl td:nth-child(2){width:44%;color:var(--ink)}
+.trend{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:2;color:var(--ink);
+  background:var(--surface);border-radius:8px;padding:12px;white-space:pre-wrap}
+.highlight-row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.hl{padding:8px 11px;border-radius:8px;font-size:11px;flex:1;min-width:130px;background:var(--accent-soft);color:var(--accent)}
+.hl.warn{background:#F6EDE9;color:#9A6E60}
+.hl b{display:block;font-size:12px;margin-bottom:2px}
+.link-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:12px}
+.link-row:first-of-type{border-top:0}
+.link-row .lr-k{width:120px;flex:none;color:var(--ink);font-weight:600}
+.link-row .lr-v{color:var(--sub)}
+.principle-tag{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-size:10px;font-weight:600;margin-right:6px}
+/* Emotion Snapshot */
+.insights{grid-template-columns:repeat(4,1fr)}
+.es-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.es-step{padding:12px;border:1px solid var(--line);border-radius:11px;background:#FCFAF6}
+.es-step .n{font-size:10px;color:var(--accent);font-weight:700;letter-spacing:.04em}
+.es-step h5{margin:4px 0 6px;font-size:12px}
+.etags{display:flex;flex-wrap:wrap;gap:5px}
+.etag{padding:2px 8px;border-radius:999px;background:#F1ECE3;color:var(--sub);font-size:10px}
+.etag.on{background:var(--accent);color:#fff}
+.slider{height:6px;border-radius:999px;background:#EAE4DA;position:relative;margin-top:9px}
+.slider i{position:absolute;left:50%;top:-4px;width:14px;height:14px;border-radius:50%;
+  background:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.18);transform:translateX(-50%)}
+.slider-label{display:flex;justify-content:space-between;font-size:10px;color:var(--sub);margin-top:4px}
+.fillblank{margin-top:6px;padding:7px 9px;border-radius:8px;background:var(--accent-soft);font-size:11px;color:var(--ink)}
+.bubbles{display:flex;align-items:flex-end;gap:14px;height:120px;padding:8px 4px 0}
+.bubble{border-radius:50%;background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
+.axis-note{font-size:10px;color:var(--sub);text-align:center;margin-top:6px}
+.note-band{margin-top:12px;padding:10px 12px;border-radius:10px;background:#F3EFE7;
+  border-left:3px solid var(--accent);font-size:12px;color:var(--ink)}
+.gentle{margin-top:10px;padding:11px 13px;border-radius:11px;background:var(--accent-soft);font-size:12px;color:var(--ink)}
+.gentle-acts{display:flex;gap:8px;margin-top:9px}
+.gentle-acts span{padding:5px 11px;border-radius:8px;border:1px solid var(--accent);color:var(--accent);font-size:11px}
+.privacy-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+.privacy-row:first-of-type{border-top:0}
+.switch{width:30px;height:17px;border-radius:999px;background:var(--calm);position:relative;flex:none}
+.switch:after{content:"";position:absolute;right:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff}
+.principle.wide{grid-column:span 2}
+@media(max-width:760px){
+  .hero h1{font-size:34px}
+  .insights,.principles,.flow,.styles{grid-template-columns:1fr}
+  .module{grid-template-columns:1fr;gap:20px}
+  table{display:block;overflow:auto}
+  .es-grid{grid-template-columns:1fr}
+  .principle.wide{grid-column:span 1}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="kicker">金融产品设计 · 女性投资者视角</span>
+  <h1>知序</h1>
+  <div class="en">Plan · Execute · Review</div>
+  <p class="lead">一款为女股民设计的看盘与交易辅助 App。以"计划"代替"盯盘"，以"核对"代替"刺激"，让投资回归理性与从容。</p>
+  <div class="insights">
+    <div class="insight"><div class="n">洞察 01 · 交易习惯</div><p>交易频率偏低，少盯分时、多看逻辑，更关注基本面与熟悉的消费品牌。</p></div>
+    <div class="insight"><div class="n">洞察 02 · 行为偏差</div><p>风险承受相对保守；盈利时倾向较早卖出，亏损时倾向持有较久。</p></div>
+    <div class="insight"><div class="n">洞察 03 · 核心关键</div><p>纪律比盯盘更能决定投资效果，提前制定买卖计划并按计划执行是关键。</p></div>
+    <div class="insight"><div class="n">洞察 04 · 情绪敏感</div><p>女性投资者对情绪更敏感，但传统 App 把情绪视为干扰项甚至羞耻项；复盘时易受当日盈亏扭曲对决策的客观评价。</p></div>
+  </div>
+</header>
+
+<section>
+  <div class="sec-kicker">DESIGN PHILOSOPHY</div>
+  <h2>设计理念</h2>
+  <p class="sec-desc">五条原则贯穿全产品，每一条都直接回应上述行为洞察。</p>
+  <div class="principles">
+    <div class="principle"><div class="idx">01</div><h3>以"核对"替代"盯盘"</h3><p>默认隐藏实时分时图，用计划核对清单作为主界面，减少红绿波动带来的情绪刺激。</p></div>
+    <div class="principle"><div class="idx">02</div><h3>以"熟悉"建立安全感</h3><p>优先展示用户标记的熟悉股与生活消费品牌，用已知逻辑降低陌生标的带来的焦虑。</p></div>
+    <div class="principle"><div class="idx">03</div><h3>以"预设"对抗情绪</h3><p>把止盈止损预先设定，触及锚点时温和提醒并支持一键执行，对冲"盈利早卖、亏损久持"的偏差。</p></div>
+    <div class="principle"><div class="idx">04</div><h3>以"闭环"固化纪律</h3><p>盘前计划 → 盘中核对 → 盘后复盘形成完整闭环，用纪律评分强化正向行为。</p></div>
+    <div class="principle wide"><div class="idx">05</div><h3>把情绪当作有效数据，而非需要克服的干扰</h3><p>不是"克服情绪"，而是"理解情绪如何与交易互动"。让纪律成为被情绪理解后的自觉选择，而不是压抑情绪的硬性约束。</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-kicker">CORE MODULES</div>
+  <h2>核心模块</h2>
+  <p class="sec-desc">七大模块共同支撑"计划—执行—复盘"闭环；情绪快照与纪律分贯穿其中。</p>
+
+  <div class="module">
+    <div>
+      <span class="tag">模块 01 · 盘前</span>
+      <h3>盘前计划 Morning Plan</h3>
+      <p class="why">呼应：纪律比盯盘更重要 · 交易频率偏低</p>
+      <ul>
+        <li><b>持仓预设</b>：录入或同步持仓（标的、数量、成本价），仅展示关注的少量股票。</li>
+        <li><b>价格锚点</b>：设定买入价、止损价、目标价，设定后全日固定，不随盘中波动修改。</li>
+        <li><b>信息汇总</b>：自动汇总持仓股当日公告、行业动态与基本面变化，3 条以内摘要呈现。</li>
+        <li><b>计划确认</b>：开盘前逐项勾选确认——已读公告 / 已确认止损位 / 已确认目标价 / 今日不临时追涨。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">今日交易计划 <span>09:20 确认</span></div>
+      <div class="plan-line"><span class="chk">✓</span><span>已阅读持仓公告</span></div>
+      <div class="plan-line"><span class="chk">✓</span><span>已确认止损位</span></div>
+      <div class="plan-line"><span class="chk" style="background:transparent"></span><span>今日不临时追涨</span></div>
+      <div class="mrow"><span>某消费股</span><span class="price-set"><span>买 28.5</span><span>损 26.0</span><span>标 32.0</span></span></div>
+      <div class="mrow"><span>某指数基金</span><span class="price-set"><span>买 3.80</span><span>损 3.60</span><span>标 4.20</span></span></div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div>
+      <span class="tag">模块 02 · 盘中</span>
+      <h3>信号核对 Check Mode</h3>
+      <p class="why">呼应：少盯分时、多看逻辑 · 减少红绿刺激</p>
+      <ul>
+        <li><b>默认无分时图</b>：主界面不是 K 线或分时，而是三项核对状态。</li>
+        <li><b>价格位置</b>：只显示"未触及 / 已触及目标价 / 已触及止损价"，不展示跳动数字。</li>
+        <li><b>成交量</b>：以"放量 / 缩量 / 正常"文字标签替代红绿柱状。</li>
+        <li><b>基本面</b>：显示"有公告更新 / 无变化"及摘要，把注意力拉回逻辑。</li>
+        <li><b>中性配色</b>：暖白、浅灰、琥珀为主；仅在主动点击后展开完整分时与公告。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">信号核对 <span>今日状态</span></div>
+      <div class="sig"><span class="k">价格位置</span><span class="v">未触及预设</span></div>
+      <div class="sig"><span class="k">成交量</span><span class="v">正常</span></div>
+      <div class="sig"><span class="k">基本面</span><span class="v">有公告更新</span></div>
+      <div class="mrow"><span class="lbl">公告摘要</span><span class="val">季度业绩平稳增长</span></div>
+      <div class="mrow"><span class="lbl">查看分时</span><span class="val">主动展开 →</span></div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div>
+      <span class="tag">模块 03 · 聚焦</span>
+      <h3>熟悉股聚焦 Familiar Circle</h3>
+      <p class="why">呼应：关注基本面与熟悉的消费品牌</p>
+      <ul>
+        <li><b>标记机制</b>：标记"熟悉股"——常买的产品、了解的行业、生活中的消费品牌。</li>
+        <li><b>优先排序</b>：熟悉股置顶，陌生标的默认折叠，需主动展开。</li>
+        <li><b>关联信息卡</b>：每只熟悉股展示业绩趋势（简洁折线）、行业变化摘要、消费场景关联提示。</li>
+        <li><b>降噪</b>：未标记股票不推送消息，减少干扰。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">我的熟悉股 <span>已标记 3 只</span></div>
+      <div class="mrow"><span>某乳业品牌 · 业绩</span><span class="val">营收稳增 ↗</span></div>
+      <div class="mrow"><span>行业变化</span><span class="val">原奶价格趋稳</span></div>
+      <div class="mrow"><span>消费场景</span><span class="val">商超铺货扩大</span></div>
+      <div class="mrow"><span class="lbl">其他 12 只标的</span><span class="val">已折叠 ▸</span></div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div>
+      <span class="tag">模块 04 · 盘后</span>
+      <h3>盘后复盘 Evening Review</h3>
+      <p class="why">呼应：纪律决定投资效果</p>
+      <ul>
+        <li><b>成交记录</b>：每笔成交后记录成交原因、盈亏结果与当时情绪（平静 / 焦虑 / 兴奋 / 犹豫）。</li>
+        <li><b>执行比对</b>：系统自动将实际成交与盘前计划逐条对照——是否按计划价买入、触及止损是否执行、是否提前止盈。</li>
+        <li><b>纪律评分</b>：生成 0–100 分简洁评分，附一句话解读，强化正向行为。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">今日纪律评分 <span>收盘后生成</span></div>
+      <div class="score"><div class="ring"><b>82</b></div>
+        <div class="txt">今日按计划执行 3/4 项<br>止损执行及时，继续保持</div></div>
+      <div class="mrow"><span class="lbl">按计划买入</span><span class="val">✓ 已执行</span></div>
+      <div class="mrow"><span class="lbl">提前止盈</span><span class="val">△ 待改进</span></div>
+      <div class="mrow"><span class="lbl">情绪记录</span><span class="val">平静</span></div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div>
+      <span class="tag">模块 05 · 守护</span>
+      <h3>反人性守护 Gentle Guard</h3>
+      <p class="why">呼应：盈利早卖、亏损久持</p>
+      <ul>
+        <li><b>止盈提醒</b>：触及目标价时温和提示"已达到你设定的目标价，是否按计划执行？"，一键执行。</li>
+        <li><b>止损提醒</b>：触及止损价时提示"价格触及你设定的止损位，长期持有可能扩大亏损，记得你的计划。"一键执行。</li>
+        <li><b>冷静期</b>：计划外的临时交易设置 15 分钟冷静期，期间反复展示原计划，减少冲动。</li>
+        <li><b>波动安抚</b>：市场剧烈波动时推送"今日波动较大，不妨回顾一下你的计划"，而非制造恐慌的快讯。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">温和提醒 <span>触及预设位</span></div>
+      <div class="copy-box">已达到你设定的目标价，记得你的计划哦。</div>
+      <div class="mrow"><span>操作</span><span class="val">按计划执行 · 继续观察</span></div>
+      <div class="copy-box" style="margin-top:12px">价格触及止损位，长期持有可能扩大亏损。</div>
+      <div class="mrow"><span>冷静期</span><span class="val">临时交易需等待 15 分钟</span></div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div>
+      <span class="tag">模块 06 · 贯穿</span>
+      <h3>情绪快照 Emotion Snapshot</h3>
+      <p class="why">呼应：情绪敏感 · 复盘时易被盈亏扭曲评价</p>
+      <ul>
+        <li><b>设计目标</b>：把"我感觉这笔交易很糟"转化为"我在 XX 情境下产生了 XX 情绪，它如何影响了我的操作"。</li>
+        <li><b>触发时机</b>：当日有成交自动浮现入口；长按持仓/成交可补录；周末月末批量补录。</li>
+        <li><b>四步轻量表单</b>：单选/多选情绪标签 → 0–10 强度滑块 → 触发情境单选 → 一句话归因（可选，限 30 字）。</li>
+        <li><b>情绪-行为关联看板</b>：每周生成关联图，只呈现不评判，标注高频模式。</li>
+        <li><b>反哺计划</b>：识别到重复模式时，在触及止盈前推送事实提醒，不替用户决定。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">今天这笔交易，你是什么心情？ <span>可跳过</span></div>
+      <div class="es-grid">
+        <div class="es-step"><div class="n">01 · 情绪标签</div><h5>选择（可多选）</h5>
+          <div class="etags"><span class="etag on">焦虑</span><span class="etag">急于落袋</span><span class="etag">满意</span><span class="etag">后悔</span></div></div>
+        <div class="es-step"><div class="n">02 · 强度</div><h5>对操作的影响有多大</h5>
+          <div class="slider"><i></i></div><div class="slider-label"><span>0 无影响</span><span>5</span><span>10 影响很大</span></div></div>
+        <div class="es-step"><div class="n">03 · 触发情境</div><h5>单选</h5>
+          <div class="etags"><span class="etag on">价格刚到预设点时</span><span class="etag">看到盈亏数字</span></div></div>
+        <div class="es-step"><div class="n">04 · 一句话归因</div><h5>选填，限 30 字</h5>
+          <div class="fillblank">我之所以提前卖了，是因为看到利润回吐心里发慌</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div>
+      <span class="tag">模块 07 · 贯穿</span>
+      <h3>纪律分 Discipline Score</h3>
+      <p class="why">呼应：纪律比盯盘更重要 · 不评收益率，只评纪律性</p>
+      <ul>
+        <li><b>满分 100</b>：每日更新，每周/每月生成周期报告；不挂钩收益、不展示排名、仅用于自我觉察。</li>
+        <li><b>四大维度</b>：计划完整度 25% + 执行吻合度 35% + 情绪管理 20% + 复盘质量 20%，覆盖全链路。</li>
+        <li><b>核心权重</b>：执行吻合度占比最高，重点观察计划外交易、止损执行、止盈执行。</li>
+        <li><b>周期报告</b>：呈现趋势与模式，不展示单日波动；识别"连续止损未执行""盈利早卖"等模式并温和提醒。</li>
+        <li><b>防反设计</b>：允许豁免、不惩罚错过、不搞排行、正向引导。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">今日纪律分 <span>每日更新 · 不排名</span></div>
+      <div class="score-hero"><div class="big-ring"><b>90</b><small>/100</small></div>
+        <div class="txt" style="font-size:12px;color:var(--sub)">纪律分衡量的是你做了什么，<br>不是赚了多少。</div></div>
+      <div class="dim-row"><span class="dn">计划完整度</span><span class="dbar"><i style="width:100%"></i></span><span class="dv">25/25</span></div>
+      <div class="dim-row"><span class="dn">执行吻合度</span><span class="dbar"><i style="width:86%"></i></span><span class="dv">30/35</span></div>
+      <div class="dim-row"><span class="dn">情绪管理</span><span class="dbar"><i style="width:50%"></i></span><span class="dv">10/20</span></div>
+      <div class="dim-row"><span class="dn">复盘质量</span><span class="dbar"><i style="width:100%"></i></span><span class="dv">20/20</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-kicker">UI STYLE GUIDE · FLAT 2.0</div>
+  <h2>UI 风格规范：温和扁平化 2.0</h2>
+  <p class="sec-desc">以扁平化为基底，引入微阴影与幽灵按钮等 Flat 2.0 细节；低饱和暖色系替代传统金融 App 的刺眼红绿，保持简洁的同时传达关怀感。</p>
+
+  <div class="module">
+    <div>
+      <span class="tag">整体基调</span>
+      <h3>温和扁平化 2.0</h3>
+      <ul>
+        <li><b>基底</b>：扁平化设计，去除冗余装饰与拟物化阴影，采用简洁二维图形与无衬线字体，信息传达高效。</li>
+        <li><b>细节</b>：引入微阴影与幽灵按钮，在保持简洁的同时增强交互深度与可操作性。</li>
+        <li><b>一致性</b>：从开屏页到内部页面保持统一的视觉语言，干净简洁、元素统一。</li>
+        <li><b>情感化</b>：柔和线条与温暖色调传达关怀感，追求"像妈妈一样温暖细致"的陪伴感。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">风格关键词</div>
+      <div class="etags"><span class="etag on">扁平 2.0</span><span class="etag">暖米白</span><span class="etag">灰绿</span>
+        <span class="etag">微阴影</span><span class="etag">幽灵按钮</span><span class="etag">无衬线</span><span class="etag">陪伴感</span></div>
+      <div class="copy-box" style="margin-top:12px">像妈妈一样温暖细致——让理性交易也有被理解、被陪伴的产品温度。</div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div>
+      <span class="tag">色彩体系</span>
+      <h3>低饱和暖色 · 柔和对比</h3>
+      <p class="why">避免传统金融 App 刺眼红绿造成的情绪刺激</p>
+      <ul>
+        <li><b>主背景</b> #F8F7F4 暖米白，营造温暖柔和感；<b>次级背景</b> #F0EDE8 用于卡片与列表项。</li>
+        <li><b>主强调</b> #6B8E7B 灰绿，用于按钮、关键数据高亮与计划确认。</li>
+        <li><b>辅助</b> #C4A882 暖棕，用于次要操作、图标与标签。</li>
+        <li><b>盈利</b> #8BAF7C 柔和绿、<b>亏损</b> #D4A9A0 柔和粉红，降低视觉攻击性。</li>
+        <li><b>文字</b> #2D2A26 暖黑（正文标题）、#8A8580 中灰（辅助说明与时间戳）。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">配色规范 <span>本页即采用此色板</span></div>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#F8F7F4;border:1px solid #EAE6E0"></div><b>主背景</b><span>#F8F7F4</span></div>
+        <div class="sw"><div class="chip" style="background:#F0EDE8"></div><b>次级背景</b><span>#F0EDE8</span></div>
+        <div class="sw"><div class="chip" style="background:#6B8E7B"></div><b>主强调</b><span>#6B8E7B</span></div>
+        <div class="sw"><div class="chip" style="background:#C4A882"></div><b>辅助</b><span>#C4A882</span></div>
+        <div class="sw"><div class="chip" style="background:#8BAF7C"></div><b>盈利</b><span>#8BAF7C</span></div>
+        <div class="sw"><div class="chip" style="background:#D4A9A0"></div><b>亏损</b><span>#D4A9A0</span></div>
+        <div class="sw"><div class="chip" style="background:#2D2A26"></div><b>文字主</b><span>#2D2A26</span></div>
+        <div class="sw"><div class="chip" style="background:#8A8580"></div><b>文字次</b><span>#8A8580</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div>
+      <span class="tag">字体与图标</span>
+      <h3>无衬线 · 线性符号</h3>
+      <ul>
+        <li><b>主字体</b>：SF Pro / HarmonyOS Sans / PingFang SC，线条简洁、粗细对比明显。</li>
+        <li><b>标题</b> 18–22pt 加粗；<b>正文</b> 14–16pt 常规；<b>数据</b> 20–28pt Medium，确保关键信息一眼可读。</li>
+        <li><b>图标</b>：抽象、符号化的线性图标，强调轮廓辨识度；线条适度加粗，呈现柔软视觉风格。</li>
+        <li><b>陪伴符号</b>：设计温和的陪伴型视觉符号（如小植物 / 小动物），用于情绪记录与复盘引导场景。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">排版示例</div>
+      <div class="type-row"><span class="lbl">标题 20–22pt</span><span class="sample t20"><b>今日交易计划</b></span></div>
+      <div class="type-row"><span class="lbl">数据 26pt Medium</span><span class="sample t26">128,460</span></div>
+      <div class="type-row"><span class="lbl">正文 14–16pt</span><span class="sample">按计划执行 3/4 项，继续保持</span></div>
+      <div class="type-row"><span class="lbl">辅助说明</span><span class="sample" style="font-size:12px;color:var(--sub)">更新于 15:02</span></div>
+      <div class="icon-row" style="margin-top:12px">
+        <span class="ic-demo"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/></svg></span>
+        <span class="ic-demo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
+        <span class="buddy">🌱 小植物 · 陪伴符号</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div>
+      <span class="tag">布局原则</span>
+      <h3>减法优先 · 卡片与清单</h3>
+      <ul>
+        <li><b>信息层级</b>：将繁复数据转化为简洁明朗的可视化；盘前计划一屏一重点，盯盘以核对清单为核心。</li>
+        <li><b>数据可视化</b>：采用温和色块图表（面积图、进度环），避免传统 K 线的压迫感。</li>
+        <li><b>圆角</b>：大卡片 12px、小卡片 8px。</li>
+        <li><b>阴影</b>：极微弱微阴影 box-shadow: 0 1px 3px rgba(0,0,0,.06)，实现 Flat 2.0 深度感。</li>
+        <li><b>间距</b>：卡片间距 16px，卡片内边距 16px。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">关键页面 · 首页资产概览</div>
+      <div class="screen">
+        <div class="bar-top"><span>早上好</span><span>···</span></div>
+        <div class="bar-body">
+          <div class="total">128,460.00</div>
+          <div class="total-lbl">当日总资产 · 暖黑大字号</div>
+          <div class="ring2"><b>75%</b></div>
+          <div class="total-lbl">本月计划完成度</div>
+          <div class="plan-state"><span>价格触及买入价</span><span class="pill">待触发</span></div>
+          <div class="plan-state"><span>成交量异常放大</span><span class="pill on">已触发</span></div>
+          <div class="plan-state"><span>止损价未触及</span><span class="pill done">已执行</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div>
+      <span class="tag">关键页面</span>
+      <h3>盯盘页 · 信号核对模式</h3>
+      <p class="why">摒弃传统分时图，采用清单式布局</p>
+      <ul>
+        <li>用勾选框与状态标签替代红绿线波动：价格触及买入价、成交量异常放大、止损价未触及。</li>
+        <li>基本面变化单独一行展示"无更新 / 有更新"，把注意力拉回逻辑。</li>
+        <li>状态色使用灰绿 / 灰粉，替代红绿，降低情绪刺激。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">今日信号核对</div>
+      <div class="plist">┌─────────────────────────────┐
+│ 📋 今日信号核对              │
+├─────────────────────────────┤
+│ ☐ 持仓A：价格触及买入价 3.2 │
+│ ☐ 持仓B：成交量异常放大     │
+│ ☐ 持仓C：止损价 15.5 未触及 │
+├─────────────────────────────┤
+│ 📊 基本面变化：无更新        │
+└─────────────────────────────┘</div>
+      <div class="copy-box" style="margin-top:10px">状态色：灰绿 / 灰粉 · 无红绿闪烁</div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div>
+      <span class="tag">关键页面</span>
+      <h3>复盘页 · 情绪快照</h3>
+      <ul>
+        <li><b>引导</b>：温和插画风格配合四步轻量表单。</li>
+        <li><b>标签</b>：情绪标签以圆角胶囊按钮呈现。</li>
+        <li><b>强度</b>：滑块设计为柔和渐变色条。</li>
+        <li><b>看板</b>：底部情绪-行为关联看板以散点图呈现，配色延续整体柔和调性。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">情绪标签 · 胶囊按钮</div>
+      <div class="etags"><span class="etag on">焦虑</span><span class="etag">满意</span><span class="etag">平静</span>
+        <span class="etag">后悔</span><span class="etag">犹豫</span><span class="etag">侥幸</span></div>
+      <div class="slider" style="margin-top:16px;background:linear-gradient(90deg,#E8F0EA,#C4A882)"><i style="left:65%"></i></div>
+      <div class="slider-label"><span>0 无影响</span><span>影响程度 6.5</span><span>10 影响很大</span></div>
+      <div class="row" style="margin-top:14px;display:flex;gap:16px;align-items:center">
+        <span class="buddy">🌧 焦虑 · 小雨云</span><span class="buddy">☀ 平静 · 小太阳</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div>
+      <span class="tag">交互细节</span>
+      <h3>微交互与情感化</h3>
+      <ul>
+        <li><b>按钮</b>：幽灵按钮 + 颜色填充过渡，替代生硬的按下凹陷效果。</li>
+        <li><b>列表</b>：右滑标记为"已核对"，伴随柔和的灰绿色滑出背景。</li>
+        <li><b>刷新</b>：下拉出现温和加载动画（如小植物生长），而非机械旋转圆圈。</li>
+        <li><b>鼓励</b>：完成复盘出现"今天的你，按计划执行了 3/4，很棒"。</li>
+        <li><b>禁忌</b>：避免任何制造 FOMO 的文案，如"错过暴涨""再不买就晚了"。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">微交互示意</div>
+      <div class="micro">
+        <div class="m"><b>按钮</b>幽灵按钮 → 填充过渡</div>
+        <div class="m"><b>列表</b>右滑 → 灰绿背景</div>
+        <div class="m"><b>刷新</b>小植物生长动画</div>
+      </div>
+      <div class="copy-box" style="margin-top:12px">今天的你，按计划执行了 3/4，很棒 🌱</div>
+      <div class="copy-box bad">错过暴涨 / 再不买就晚了</div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div>
+      <span class="tag">无障碍</span>
+      <h3>高对比 · 低负荷</h3>
+      <ul>
+        <li>高对比度配色有助于视力障碍用户阅读，简洁布局降低认知负荷。</li>
+        <li>确保所有关键数据的对比度符合 WCAG 标准。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">风格总结</div>
+      <table style="box-shadow:none">
+        <thead><tr><th>维度</th><th>设计选择</th></tr></thead>
+        <tbody>
+          <tr><td>风格</td><td>扁平化 2.0 · 简洁高效</td></tr>
+          <tr><td>色彩</td><td>暖米白 + 灰绿 / 暖棕</td></tr>
+          <tr><td>布局</td><td>卡片式 + 清单式</td></tr>
+          <tr><td>图表</td><td>柔和色块 / 环形图</td></tr>
+          <tr><td>交互</td><td>微阴影 + 幽灵按钮</td></tr>
+          <tr><td>情感</td><td>陪伴符号 + 鼓励文案</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-kicker">FEATURE DEEP DIVE · DISCIPLINE SCORE</div>
+  <h2>纪律分 · 功能详述</h2>
+  <p class="sec-desc">不评收益率，只评纪律性——收益率受市场影响太大，纪律才是用户真正能掌控的部分。满分 100，每日更新，周/月生成周期报告；不挂钩收益、不展示排名。</p>
+
+  <div class="module">
+    <div>
+      <span class="tag">维度一 · 25%</span>
+      <h3>计划完整度（25 分）</h3>
+      <p class="why">盘前是否有清晰、具体、可执行的计划</p>
+      <ul>
+        <li><b>持仓梳理</b>：有 = 5 分，无 = 0 分。</li>
+        <li><b>买入计划</b>：明确价格/条件 = 5 分，模糊 = 2 分，无 = 0 分。</li>
+        <li><b>止损计划</b>：明确止损价 = 5 分；针对亏损久持倾向，重点项。</li>
+        <li><b>止盈计划</b>：明确目标价 = 5 分；针对盈利早卖倾向，需平衡。</li>
+        <li><b>条件覆盖</b>：全部持仓 = 5 分，部分 = 2 分，无 = 0 分。</li>
+        <li><b>触发</b>：每日开盘前完成"今日计划"确认后自动评分。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">计划完整度 <span>25 / 25</span></div>
+      <table class="rule-tbl" style="box-shadow:none">
+        <thead><tr><th>评分项</th><th>得分规则</th></tr></thead>
+        <tbody>
+          <tr><td>持仓梳理</td><td>有 = 5 · 无 = 0</td></tr>
+          <tr><td>买入计划</td><td>明确 5 · 模糊 2 · 无 0</td></tr>
+          <tr><td>止损计划</td><td>有 5 · 无 0</td></tr>
+          <tr><td>止盈计划</td><td>有 5 · 无 0</td></tr>
+          <tr><td>条件覆盖</td><td>全部 5 · 部分 2 · 无 0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="module">
+    <div>
+      <span class="tag">维度二 · 35%</span>
+      <h3>执行吻合度（35 分）</h3>
+      <p class="why">纪律分核心 · 盘中实际操作与盘前计划的吻合程度</p>
+      <ul>
+        <li><b>计划外交易</b>：无 = 15 分，1 次 = 8 分，2 次 = 3 分，≥3 次 = 0 分；临时起意是纪律最大敌人。</li>
+        <li><b>止损执行</b>：触及后按计划 = 10 分，犹豫后执行 = 5 分，未执行 = 0 分；针对亏损久持重点观察。</li>
+        <li><b>止盈执行</b>：按计划 = 10 分，提前 = 5 分，未执行 = 0 分；针对盈利早卖，区分"按计划"与"提前"。</li>
+        <li><b>无持仓无交易</b>：此项按满分计，但需在计划完整度体现"无持仓计划"确认。</li>
+        <li><b>计划外定义</b>：买卖未列入计划的标的，或在持仓中但买卖条件与计划不符。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">执行吻合度 <span>30 / 35</span></div>
+      <table class="rule-tbl" style="box-shadow:none">
+        <thead><tr><th>评分项</th><th>得分规则</th></tr></thead>
+        <tbody>
+          <tr><td>计划外交易</td><td>无 15 · 1 次 8 · 2 次 3 · ≥3 次 0</td></tr>
+          <tr><td>止损执行</td><td>按计划 10 · 犹豫 5 · 未执行 0</td></tr>
+          <tr><td>止盈执行</td><td>按计划 10 · 提前 5 · 未执行 0</td></tr>
+        </tbody>
+      </table>
+      <div class="copy-box" style="margin-top:10px">示例：无计划外(15) + 止损按计划(10) + 止盈提前(5) = 30</div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div>
+      <span class="tag">维度三 · 20%</span>
+      <h3>情绪管理（20 分）</h3>
+      <p class="why">结合情绪快照，评估情绪对交易的干扰程度</p>
+      <ul>
+        <li><b>情绪强度</b>：均值 ≤3 = 10 分，3–7 = 5 分，≥7 = 0 分。</li>
+        <li><b>情绪-行为一致性</b>：未主导操作 = 10 分，主导但觉察到 = 5 分，主导且未觉察 = 0 分。</li>
+        <li><b>用户 A</b>：止盈卖出记录"焦虑，强度 4，怕利润回吐"，操作与计划一致 → 5 + 10 = 15 分。</li>
+        <li><b>用户 B</b>：临时追高记录"冲动，强度 8，没忍住"，操作不符计划 → 0 + 0 = 0 分。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">情绪管理 <span>10 / 20</span></div>
+      <div class="dim-row"><span class="dn">情绪强度</span><span class="dbar"><i style="width:50%"></i></span><span class="dv">5/10</span></div>
+      <div class="dim-row"><span class="dn">一致性</span><span class="dbar"><i style="width:50%"></i></span><span class="dv">5/10</span></div>
+      <div class="mrow"><span class="lbl">情绪均值</span><span class="val">4 · 5 分</span></div>
+      <div class="mrow"><span class="lbl">主导但觉察到</span><span class="val">5 分</span></div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div>
+      <span class="tag">维度四 · 20%</span>
+      <h3>复盘质量（20 分）</h3>
+      <p class="why">评估盘后复盘的完整度与深度</p>
+      <ul>
+        <li><b>交易记录</b>：有成交完成记录 = 10 分，无成交但完成情绪快照 = 5 分，未复盘 = 0 分。</li>
+        <li><b>归因深度</b>：完整归因（情境+情绪+结果）= 10 分，仅情绪标签 = 5 分，仅勾选 = 2 分，未复盘 = 0 分。</li>
+        <li><b>触发</b>：每日 21:00 推送复盘提醒，次日开盘前结算前一日复盘分。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">复盘质量 <span>20 / 20</span></div>
+      <div class="dim-row"><span class="dn">交易记录</span><span class="dbar"><i style="width:100%"></i></span><span class="dv">10/10</span></div>
+      <div class="dim-row"><span class="dn">归因深度</span><span class="dbar"><i style="width:100%"></i></span><span class="dv">10/10</span></div>
+      <div class="copy-box" style="margin-top:10px">当日纪律分 = 25 + 30 + 10 + 20 = 90 分</div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div>
+      <span class="tag">周期报告</span>
+      <h3>不展示单日波动，只看趋势与模式</h3>
+      <p class="why">周报/月报呈现四维度趋势、最佳表现与改进点</p>
+      <ul>
+        <li><b>趋势条</b>：计划完整度 82%（+5%）、执行吻合度 58%（−8%）、情绪管理 65%、复盘质量 92%。</li>
+        <li><b>本周最佳</b>：周三纪律分 94，当日按计划执行止损与止盈。</li>
+        <li><b>改进点</b>：计划外交易集中在周四、周五，建议盘前增加"今日不看盘"预设。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">本周纪律趋势 <span>个人可见</span></div>
+      <div class="trend">计划完整度： ████████░░ 82%（较上周+5%）
+执行吻合度： █████░░░░░ 58%（较上周-8%）
+情绪管理：   ██████░░░░ 65%（焦虑仍是主要干扰）
+复盘质量：   █████████░ 92%</div>
+      <div class="highlight-row"><div class="hl"><b>🎯 本周最佳</b>周三 94 分 · 按计划执行止损止盈</div>
+        <div class="hl warn"><b>⚠ 改进点</b>计划外交易集中在周四、周五</div></div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div>
+      <span class="tag">模式识别</span>
+      <h3>行为模式 · 温和提醒</h3>
+      <p class="why">识别到模式时在周期报告中给出，不评判对错</p>
+      <ul>
+        <li><b>连续 3 天止损未执行</b>："注意到你连续 3 天触及止损但未执行……这周有没有哪笔是本来该止损但没动的？"</li>
+        <li><b>连续 5 天盈利早卖</b>："提前落袋带来安全感，但也可能错过一部分利润。要不要试试让计划替你守一会儿？"</li>
+        <li><b>计划高执行低</b>："是计划太理想化，还是盘中看到波动就忘了计划？"</li>
+        <li><b>情绪强度持续高位</b>："市场波动大的时候，也许可以把盯盘时间拆成更短的片段？"</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">周期报告 · 模式提醒</div>
+      <table class="rule-tbl" style="box-shadow:none">
+        <thead><tr><th>识别模式</th><th>提醒要点</th></tr></thead>
+        <tbody>
+          <tr><td>连续止损未执行</td><td>注意到 · 本周有无该止损没动的？</td></tr>
+          <tr><td>连续盈利早卖</td><td>让计划替你守一会儿</td></tr>
+          <tr><td>计划高执行低</td><td>计划是否太理想化</td></tr>
+          <tr><td>情绪强度高位</td><td>拆分盯盘时间为短片段</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="module">
+    <div>
+      <span class="tag">防反设计</span>
+      <h3>评分设计原则</h3>
+      <ul>
+        <li><span class="principle-tag">不挂钩收益</span>纪律分高≠赚钱，低≠亏钱；衡量"做了什么"而非"赚了多少"。</li>
+        <li><span class="principle-tag">不排名</span>仅个人可见，避免制造新焦虑。</li>
+        <li><span class="principle-tag">允许豁免</span>无交易/无持仓/无计划时标记为"—"，不参与周期平均。</li>
+        <li><span class="principle-tag">不惩罚错过</span>错过机会不扣分，计划外交易才扣分——鼓励"宁可错过，不做错"。</li>
+        <li><span class="principle-tag">正向引导</span>用"注意到""可以试试"替代"你错了""你应该"。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">评分与功能联动</div>
+      <div class="link-row"><span class="lr-k">连续 7 天 ≥85</span><span class="lr-v">解锁「纪律达人」徽章 + 深度复盘模板</span></div>
+      <div class="link-row"><span class="lr-k">连续 7 天 ≤50</span><span class="lr-v">温和提示 + 切换极简模式（只显示计划清单）</span></div>
+      <div class="link-row"><span class="lr-k">单日 100 分</span><span class="lr-v">生成轻量分享卡（不含收益数字）</span></div>
+      <div class="link-row"><span class="lr-k">情绪连续低分</span><span class="lr-v">复盘页优先展示情绪入口，四步简化为一步</span></div>
+    </div>
+  </div>
+
+  <div class="note-band" style="font-size:13px;line-height:1.75">
+    <b>核心结语</b>：让纪律变得可量化、可觉察、可改进，而不是变成新的枷锁。女性投资者对自我要求往往更苛刻，评分体系要做的是帮助她们看见"我做得好的地方"，而不是放大"我哪里没做好"。
+  </div>
+</section>
+
+<section>
+  <div class="sec-kicker">FEATURE DEEP DIVE · EMOTION SNAPSHOT</div>
+  <h2>情绪快照 · 功能详述</h2>
+  <p class="sec-desc">把情绪当作有效数据。不评判对错，只呈现情绪与交易行为之间的关联。</p>
+
+  <div class="module">
+    <div>
+      <span class="tag">触发机制</span>
+      <h3>三种触发时机</h3>
+      <ul>
+        <li><b>自动触发</b>：当日有成交记录时，复盘页顶部浮现入口——"今天这笔交易，你是什么心情？"</li>
+        <li><b>手动触发</b>：在任意持仓 / 成交记录上长按，可补充情绪备注。</li>
+        <li><b>批量复盘</b>：周末 / 月末进入周期复盘，按时间轴批量补录当周情绪。</li>
+        <li><b>不强制</b>：允许"跳过"，避免复盘变成负担。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">情绪记录入口 <span>温和浮现</span></div>
+      <div class="gentle">今天这笔交易，你是什么心情？<div class="gentle-acts"><span>记录一下</span><span>跳过</span></div></div>
+      <div class="mrow"><span class="lbl">长按补录</span><span class="val">持仓 / 成交记录 → 添加情绪备注</span></div>
+      <div class="mrow"><span class="lbl">周末批量</span><span class="val">按时间轴补录当周情绪</span></div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div>
+      <span class="tag">记录结构</span>
+      <h3>四步轻量化表单</h3>
+      <p class="why">不搞开放式打字，降低记录负担</p>
+      <ul>
+        <li><b>情绪标签</b>：单选 + 可多选。盈利常见——满意 / 侥幸 / 焦虑（怕回吐）/ 急于落袋 / 空虚；亏损常见——后悔 / 愤怒 / 麻木 / 不服气 / 恐慌；通用——平静 / 犹豫 / 冲动 / 无所谓。</li>
+        <li><b>强度滑块</b>：0–10 分，默认 5 分。提示："这个情绪，对你当时的操作影响有多大？"</li>
+        <li><b>触发情境</b>：单选——价格刚到预设点时 / 看到盈亏数字那一刻 / 看到群里新闻里讨论时 / 计划外临时起意 / 其他（简短填写）。</li>
+        <li><b>一句话归因</b>：可选，限 30 字。填空句式："我之所以____，是因为____"。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">情绪快照 <span>约 20 秒完成</span></div>
+      <div class="es-step"><div class="n">示例归因</div>
+        <div class="fillblank">我之所以提前卖了，是因为看到利润回吐心里发慌</div></div>
+      <div class="mrow"><span class="lbl">情绪标签</span><span class="val">焦虑 · 急于落袋</span></div>
+      <div class="mrow"><span class="lbl">强度</span><span class="val">7 / 10</span></div>
+      <div class="mrow"><span class="lbl">触发情境</span><span class="val">价格刚到预设点时</span></div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div>
+      <span class="tag">核心机制</span>
+      <h3>情绪-行为关联看板</h3>
+      <p class="why">每周生成一张关联图，不评判对错，只做呈现</p>
+      <ul>
+        <li><b>横轴</b>：交易结果（盈利 / 亏损）。</li>
+        <li><b>纵轴</b>：主要情绪标签。</li>
+        <li><b>气泡大小</b>：该情绪出现的频次。</li>
+        <li><b>高关联标注</b>：如"焦虑 → 提前止盈"出现 8 次，标注"你似乎常在焦虑时提前卖出"。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">本周情绪-交易关联 <span>只呈现 · 不评判</span></div>
+      <div class="bubbles">
+        <div class="bubble" style="width:76px;height:76px">焦虑 8</div>
+        <div class="bubble" style="width:54px;height:54px">后悔 5</div>
+        <div class="bubble" style="width:40px;height:40px">平静 3</div>
+        <div class="bubble" style="width:30px;height:30px">犹豫 2</div>
+      </div>
+      <div class="axis-note">横轴：交易结果（盈利 / 亏损）　·　气泡大小 = 出现频次</div>
+      <div class="note-band">注意到：你似乎常在焦虑时提前卖出（8 次）。</div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div>
+      <span class="tag">反哺计划</span>
+      <h3>情绪提醒</h3>
+      <p class="why">只做"你过去也这样"的事实提醒，唤醒觉察</p>
+      <ul>
+        <li>识别到反复出现"焦虑 → 提前止盈"模式时，在下一次触及止盈价前推送温和提醒。</li>
+        <li>文案陈述事实："你之前有 4 次在接近这个位置时因焦虑提前卖出。目前的浮盈仍在计划轨道上，是否需要确认继续持有？"</li>
+        <li>提供两个选项：[按计划持有] [执行止盈]——<b>不替用户做决定</b>。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">触及止盈前 · 温和提醒</div>
+      <div class="gentle">你之前有 4 次在接近这个位置时因焦虑提前卖出。目前的浮盈仍在计划轨道上，是否需要确认继续持有？
+        <div class="gentle-acts"><span>按计划持有</span><span>执行止盈</span></div></div>
+      <div class="mrow"><span class="lbl">原则</span><span class="val">只提醒事实，不替用户决定</span></div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div>
+      <span class="tag">隐私与体验</span>
+      <h3>本地优先 · 无评判</h3>
+      <ul>
+        <li><b>本地存储</b>：情绪记录默认仅存本地，不上传云端，提供"加密"开关。</li>
+        <li><b>一键清空</b>：支持清空情绪历史，不保留任何关联。</li>
+        <li><b>允许跳过</b>：记录不强制，避免复盘变成负担。</li>
+        <li><b>温和文案</b>：禁用"你错了""你不该"，改用"注意到""看起来"。</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mock-title">隐私设置 <span>默认本地</span></div>
+      <div class="privacy-row"><span>仅本地存储，不上传云端</span><span class="switch"></span></div>
+      <div class="privacy-row"><span>加密情绪记录</span><span class="switch" style="background:#D8D2C7"></span></div>
+      <div class="privacy-row"><span>一键清空情绪历史</span><span class="val">清空</span></div>
+      <div class="copy-box" style="margin-top:10px">注意到：你看起来在盈亏数字出现时更容易犹豫。</div>
+    </div>
+  </div>
+
+  <div class="note-band" style="font-size:13px;line-height:1.75">
+    <b>设计哲学</b>：女性投资者对情绪更敏感，但传统交易 App 把情绪视为干扰项、甚至羞耻项。这款 App 把情绪当作有效数据——不是"克服情绪"，而是"理解情绪如何与交易互动"，最终让纪律成为被情绪理解后的自觉选择，而不是压抑情绪的硬性约束。
+  </div>
+</section>
+
+<section>
+  <div class="sec-kicker">KEY FLOW</div>
+  <h2>关键交互流程</h2>
+  <p class="sec-desc">三个阶段共用同一份"计划"，所有提醒与复盘均围绕它展开，形成闭环。</p>
+  <div class="flow">
+    <div class="step"><div class="t">09:00 – 09:30</div><h4>盘前 · 制定计划</h4><ol>
+      <li>打开 App，进入盘前计划</li>
+      <li>查看公告与行业摘要</li>
+      <li>逐项确认今日计划</li>
+      <li>收到"计划已就绪"提示</li>
+    </ol></div>
+    <div class="step"><div class="t">09:30 – 15:00</div><h4>盘中 · 信号核对</h4><ol>
+      <li>默认进入信号核对页</li>
+      <li>查看价格 / 成交量 / 基本面</li>
+      <li>触及锚点时收到温和提醒</li>
+      <li>选择"按计划执行"或"继续观察"</li>
+    </ol></div>
+    <div class="step"><div class="t">15:00 以后</div><h4>盘后 · 复盘评分</h4><ol>
+      <li>进入复盘页，浮现情绪快照入口</li>
+      <li>用四步表单记录成交情绪与归因</li>
+      <li>查看计划执行比对与情绪-行为关联</li>
+      <li>获得纪律分（四维），模式反哺下一次计划</li>
+    </ol></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-kicker">INTERACTION STYLE</div>
+  <h2>交互风格规范</h2>
+  <p class="sec-desc">温和理性，弱化即时交易诱惑，避免 FOMO 与恐慌。</p>
+  <div class="styles">
+    <div class="style"><h4>视觉</h4><p>暖白 / 米色底、低饱和强调色；无闪烁红绿、无跳动大数字。</p></div>
+    <div class="style"><h4>文案</h4><p>温和理性，避免命令式与焦虑式表达。</p>
+      <div class="copy-box">"已达到目标价，记得你的计划哦。" / "注意到：你似乎常在焦虑时提前卖出。"</div>
+      <div class="copy-box bad">"你错了" / "你不该" / "快卖！" / "再不买就来不及了！"</div>
+    </div>
+    <div class="style"><h4>控件</h4><p>交易按钮不置于首屏，折叠在"执行计划"入口之后，减少即时点击诱惑。</p></div>
+    <div class="style"><h4>节奏</h4><p>每日主动推送不超过 2 次（盘前确认、触及锚点），其余信息用户主动查阅。</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-kicker">INSIGHT MAPPING</div>
+  <h2>功能与洞察对应</h2>
+  <p class="sec-desc">每个功能都直接呼应一类女性投资者的行为特征。</p>
+  <table>
+    <thead><tr><th style="width:34%">行为洞察</th><th>对应功能</th></tr></thead>
+    <tbody>
+      <tr><td>交易频率低、少盯分时</td><td>信号核对模式默认隐藏分时图，降低对高频打开的依赖</td></tr>
+      <tr><td>关注基本面与熟悉品牌</td><td>熟悉股聚焦模块，优先展示业绩、行业变化与消费场景</td></tr>
+      <tr><td>盈利早卖、亏损久持</td><td>反人性守护的止盈止损提醒与一键执行，冷静期机制</td></tr>
+      <tr><td>纪律决定投资效果</td><td>盘前计划确认 + 盘后执行比对 + 纪律分四维评分闭环；不挂钩收益、不排名、允许豁免</td></tr>
+      <tr><td>风险承受保守</td><td>温和文案、中性配色、不制造紧迫感的推送节奏</td></tr>
+      <tr><td>对情绪更敏感、复盘易被盈亏扭曲</td><td>情绪快照四步结构化记录 + 情绪-行为关联看板 + 事实式反哺提醒，把情绪转化为可理解的数据</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>知序 · 计划驱动的从容投资 ｜ 本页为产品设计方案，不构成投资建议</footer>
+
+</div>
+</body>
+</html>

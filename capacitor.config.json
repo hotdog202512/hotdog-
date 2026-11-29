@@ -1,0 +1,15 @@
+{
+  "appId": "com.wenying.workbench",
+  "appName": "稳盈",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#F8F7F4",
+      "showSpinner": false
+    }
+  }
+}
